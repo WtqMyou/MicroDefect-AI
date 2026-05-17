@@ -1,0 +1,5 @@
+stage,map50,precision,recall,f1,model_size_kb,macc,flash_kb,ram_kb,latency_ms,fps,notes
+teacher_yolov8s,,,,,,,,,,,
+student_baseline,,,,,,,,,,,
+student_kd,,,,,,,,,,,
+student_int8_gd32,,,,,,,,,,,

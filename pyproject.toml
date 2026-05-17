@@ -1,0 +1,18 @@
+[project]
+name = "microdefect-ai"
+version = "0.1.0"
+description = "GD32H759 edge AI defect detection scaffold"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+train = ["ultralytics", "torch"]
+export = ["onnx", "numpy", "pillow"]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100

@@ -1,0 +1,61 @@
+project:
+  name: MicroDefect-AI
+  scenario: 2d_visual_defect_inspection
+  board: CIMC-GD32H759IMK6
+  toolchain: GD32 Embedded AI
+
+dataset:
+  root: datasets/microdefect_yolo
+  raw_root: datasets/mvtec_ad_raw
+  source: mvtec_ad_bottle
+  train_images: images/train
+  val_images: images/val
+  test_images: images/test
+  train_labels: labels/train
+  val_labels: labels/val
+  test_labels: labels/test
+  classes:
+    - defect
+  robustness_splits:
+    - low_light
+    - over_exposure
+    - noise
+    - occlusion
+    - blur
+    - tiny_defect
+
+model:
+  input_width: 160
+  input_height: 160
+  input_channels: 3
+  layout: NHWC
+  teacher: yolov8s
+  student: yolofastestv2_micro
+  include_nms_in_graph: false
+
+training:
+  image_size: 640
+  epochs: 100
+  batch_size: 16
+  seed: 42
+  distillation:
+    alpha_cls: 1.0
+    beta_box: 2.0
+    gamma_feat: 0.5
+    temperature: 4.0
+
+export:
+  onnx_opset: 13
+  output_dir: artifacts/models
+  calibration_npz: artifacts/calibration/microdefect_calib.npz
+  calibration_samples: 100
+
+edge:
+  input_dtype: int8
+  output_dtype: int8
+  score_threshold: 0.35
+  nms_iou_threshold: 0.45
+  max_detections: 20
+  report_dir: artifacts/reports
+  target_mcu_clock_mhz: 600
+  gd32_optimization: balanced

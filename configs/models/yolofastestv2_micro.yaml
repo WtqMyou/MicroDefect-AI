@@ -1,0 +1,32 @@
+# Ultralytics-compatible tiny detector used as the first-pass student baseline.
+# This is not a literal upstream YOLO-FastestV2 port, but a very small
+# YOLO-Fastest-style detector chosen to keep the deployment path practical.
+
+nc: 1
+scales:
+  n: [0.20, 0.20, 128]
+
+backbone:
+  - [-1, 1, Conv, [16, 3, 2]]
+  - [-1, 1, Conv, [24, 3, 2]]
+  - [-1, 1, C2f, [24, True]]
+  - [-1, 1, Conv, [48, 3, 2]]
+  - [-1, 1, C2f, [48, True]]
+  - [-1, 1, Conv, [64, 3, 2]]
+  - [-1, 1, C2f, [64, True]]
+  - [-1, 1, SPPF, [64, 5]]
+
+head:
+  - [-1, 1, nn.Upsample, [None, 2, nearest]]
+  - [[-1, 4], 1, Concat, [1]]
+  - [-1, 1, C2f, [48]]
+  - [-1, 1, nn.Upsample, [None, 2, nearest]]
+  - [[-1, 2], 1, Concat, [1]]
+  - [-1, 1, C2f, [24]]
+  - [-1, 1, Conv, [24, 3, 2]]
+  - [[-1, 10], 1, Concat, [1]]
+  - [-1, 1, C2f, [48]]
+  - [-1, 1, Conv, [48, 3, 2]]
+  - [[-1, 7], 1, Concat, [1]]
+  - [-1, 1, C2f, [64]]
+  - [[13, 16, 19], 1, Detect, [nc]]

@@ -1,0 +1,47 @@
+﻿{
+    "name":  "microdefect_yolofastestv2_student",
+    "version":  1,
+    "task":  "2d_defect_detection",
+    "input":  {
+                  "name":  "images",
+                  "shape":  [
+                                1,
+                                160,
+                                160,
+                                3
+                            ],
+                  "layout":  "NHWC",
+                  "dtype":  "int8",
+                  "scale":  0.0078125,
+                  "zero_point":  -128
+              },
+    "outputs":  [
+                    {
+                        "name":  "boxes_scores",
+                        "shape":  [
+                                      1,
+                                      5,
+                                      2100
+                                  ],
+                        "dtype":  "int8",
+                        "description":  "YOLO-style int8 output in channel-first layout: cx, cy, w, h, objectness for 2100 anchors."
+                    }
+                ],
+    "classes":  [
+                    "defect"
+                ],
+    "postprocess":  {
+                        "include_nms_in_graph":  false,
+                        "score_threshold":  0.35,
+                        "nms_iou_threshold":  0.45,
+                        "max_detections":  20,
+                        "coordinate_format":  "cxcywh_model_output"
+                    },
+    "edge":  {
+                 "target_board":  "CIMC-GD32H759IMK6",
+                 "target_core":  "Cortex-M7",
+                 "target_clock_mhz":  600,
+                 "toolchain":  "GD32 Embedded AI",
+                 "optimization":  "balanced"
+             }
+}
